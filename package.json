@@ -1,10 +1,15 @@
 {
   "name": "aena-build",
-  "displayName": "Aena build",
-  "description": "Build things by describing them in plain english",
+  "displayName": "Aena Build",
+  "description": "Build things by describing them in plain English",
   "version": "0.0.1",
+  "publisher": "suna1nacodes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Suna1nacodes/aena-build.git"
+  },
   "engines": {
-    "vscode": "^1.146.0"
+    "vscode": "^1.100.0"
   },
   "categories": [
     "Other"
@@ -13,11 +18,21 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
-  {
-    "command": "aena-build.ask",
-    "title": "Aena Build: Ask"
-  }
-]
+      {
+        "command": "aena-build.ask",
+        "title": "Aena Build: Ask"
+      }
+    ],
+    "configuration": {
+      "title": "Aena Build",
+      "properties": {
+        "aenaBuild.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:1.5b",
+          "description": "The Ollama model Aena Build uses. Bigger models are smarter but need more memory."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
@@ -28,17 +43,13 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.146.0",
+    "@types/vscode": "^1.100.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "24.x",
-    "typescript-eslint": "^8.61.1",
-    "eslint": "^10.5.0",
-    "typescript": "^6.0.3",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
-  },
-  "overrides": {
-    "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.6"
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.31.1",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
   }
 }
