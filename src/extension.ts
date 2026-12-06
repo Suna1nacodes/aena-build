@@ -3,22 +3,30 @@ import * as os from 'os';
 import * as path from 'path';
 import * as fs from 'fs';
 import { execFile } from 'child_process';
-
+const FENCE = '`'.repeat(3);
 const MODEL = 'qwen2.5-coder:1.5b';
 
 const PLAN_PROMPT =
   'You help people with no technical background. In 2 to 4 short, simple sentences, ' +
   'explain what you will build for their request. No jargon and no code.';
 
-const CODE_PROMPT =
-  'Write one complete, simple Python 3 program for the request, using only the standard library. ' +
-  'It must print clear results. Return only the code, with no explanation.';
+
 
 const EXPLAIN_PROMPT =
   'You explain results to a non-technical person in 2 to 3 simple sentences. No jargon. ' +
   'You are told whether the program had an error. If it ran without errors, the program worked: ' +
   'say what it did and repeat the result. Only say something went wrong if you are told there was an error. ' +
   'Never tell the person to change the code.';
+
+const CODE_PROMPT =
+  'Write one complete, simple Python 3 program for the request, using only the standard library. ' +
+  'Rules: ' +
+  '(1) Use clear variable names and correct spelling. Money is a "price", never a "prize"; call the final amount total_price. ' +
+  '(2) If the request has no data, make up a small realistic sample at the top: a dictionary that maps each item name to its own different price. ' +
+  '(3) Loop over the data, print each item, then print the final result clearly. ' +
+  '(4) Do not copy these rules into comments. ' +
+  '(5) Put the whole program inside one block that starts with a line of ' + FENCE + 'python and ends with a line of ' + FENCE + '. ' +
+  'Write nothing outside that block.';
 
 // Sends a message to the AI running on your computer (Ollama) and returns its answer
 async function askAI(system: string, user: string): Promise<string> {
@@ -41,12 +49,15 @@ async function askAI(system: string, user: string): Promise<string> {
   return data.message.content;
 }
 
-// Removes the ``` marks the AI sometimes adds around code
+// Takes only the program from the AI's answer and drops any extra talking
 function cleanCode(text: string): string {
-  const fence = '`'.repeat(3);
+  const fenced = text.match(new RegExp(FENCE + '[a-zA-Z]*\\n([\\s\\S]*?)' + FENCE));
+  if (fenced) {
+    return fenced[1].trim();
+  }
   return text
     .split('\n')
-    .filter(line => !line.trim().startsWith(fence))
+    .filter(line => !line.trim().startsWith(FENCE))
     .join('\n')
     .trim();
 }
