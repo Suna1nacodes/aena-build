@@ -2,7 +2,7 @@
   "name": "aena-build",
   "displayName": "Aena Build",
   "description": "Build things by describing them in plain English",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "suna1nacodes",
   "repository": {
     "type": "git",
