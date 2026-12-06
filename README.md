@@ -114,4 +114,4 @@ Tried it? Tell me where you got confused. Open an issue on this repo, or message
 
 ## About
 
-Built by [Sunaina (@Suna1nacodes)](https://github.com/Suna1nacodes), a self-taught builder from Pakistan heading into Computer Engineering.
+Built by [Sunaina (@Suna1nacodes)](https://github.com/Suna1nacodes).
